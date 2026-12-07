@@ -1,0 +1,45 @@
+const path = require('path');
+const express = require('express');
+const { getPool, ensureSchema } = require('./config/db');
+const { createApiRouter } = require('./routes/api');
+
+/**
+ * Создаёт и настраивает экземпляр Express-приложения.
+ * Поддерживает передачу тестового пула БД через options.
+ */
+function createApp(options = {}) {
+  const app = express();
+  const getDbPool = options.getDbPool || getPool;
+  const ensureDbReady =
+    options.ensureDbReady !== undefined ? options.ensureDbReady : ensureSchema;
+
+  app.use(express.json({ limit: '2mb' }));
+  app.use(express.urlencoded({ extended: true, limit: '2mb' }));
+
+  const publicDir = path.join(__dirname, 'public');
+  app.use(express.static(publicDir));
+
+  app.use('/api', createApiRouter({ getDbPool, ensureDbReady }));
+
+  // Маршруты страниц
+  app.get('/', (_req, res) => {
+    res.sendFile(path.join(publicDir, 'index.html'));
+  });
+
+  app.get('/register', (_req, res) => {
+    res.sendFile(path.join(publicDir, 'register.html'));
+  });
+
+  // Единый обработчик ошибок
+  app.use((err, _req, res, _next) => {
+    console.error('Необработанная ошибка:', err);
+    res.status(err.status || 500).json({
+      success: false,
+      message: err.message || 'Внутренняя ошибка сервера'
+    });
+  });
+
+  return app;
+}
+
+module.exports = { createApp };
