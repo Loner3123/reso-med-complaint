@@ -230,13 +230,13 @@
       });
     }
 
-    // 5. Визуальные ссылки-макеты
+    // Визуальные ссылки разделов основного портала
     document.querySelectorAll('[data-mock-link]').forEach((el) => {
       el.addEventListener('click', (e) => {
         e.preventDefault();
         const title = el.getAttribute('data-mock-link') || 'Раздел';
         showToast(
-          `Раздел «${title}» оформлен в соответствии с меню pk.reso-med.com. Активная страница задания — «Подать жалобу».`
+          `Раздел «${title}» доступен на основном портале pk.reso-med.com.`
         );
       });
     });

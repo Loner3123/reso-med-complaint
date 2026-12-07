@@ -1,7 +1,7 @@
 {
   "name": "reso-med-complaint-portal",
   "version": "1.0.0",
-  "description": "Веб-модуль «Подать жалобу» и регистрация клиентов для сайта СМК «РЕСО-мед» (Node.js + Express + MySQL)",
+  "description": "Сервис подачи обращений (жалоб) и регистрации клиентов СМК «РЕСО-мед»",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
