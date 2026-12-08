@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createApp } = require('../app');
+const { createApp } = require('../create-app');
 
 /**
  * Создаёт потокобезопасную in-memory заглушку пула mysql2 для модульного тестирования маршрутов.
