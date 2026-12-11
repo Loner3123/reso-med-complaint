@@ -346,9 +346,17 @@
       omsPolicyInput.focus();
     });
 
-    closeSuccessModalBtn.addEventListener('click', () => {
-      successModal.classList.remove('open');
-    });
+    let successRedirectTimer = null;
+
+    function redirectToHome() {
+      if (successRedirectTimer) {
+        clearTimeout(successRedirectTimer);
+        successRedirectTimer = null;
+      }
+      window.location.href = '/';
+    }
+
+    closeSuccessModalBtn.addEventListener('click', redirectToHome);
 
     // Модальное окно проверки статуса обращения
     const statusModal = document.getElementById('statusModal');
@@ -522,13 +530,6 @@
           return;
         }
 
-        successModalBody.innerHTML = `
-          <p style="margin-top:0;">${data.message}</p>
-          <p style="margin-bottom:0;"><strong>Номер обращения:</strong> ${data.appealNumber}<br />
-          <strong>Статус:</strong> ${data.status}</p>
-        `;
-        successModal.classList.add('open');
-
         form.reset();
         attachedFiles = [];
         renderFileList();
@@ -537,6 +538,16 @@
         omsPolicyInput.classList.remove('is-valid', 'is-invalid');
         setPolicyBanner(null, '');
         sessionStorage.removeItem(DRAFT_KEY);
+
+        successModalBody.innerHTML = `
+          <p style="margin-top:0;">${data.message}</p>
+          <p><strong>Номер обращения:</strong> ${data.appealNumber}<br />
+          <strong>Статус:</strong> ${data.status}</p>
+          <p style="margin-bottom:0;font-size:13.5px;color:#777;">Форма очищена. Переход на главную страницу через 3 секунды...</p>
+        `;
+        successModal.classList.add('open');
+
+        successRedirectTimer = setTimeout(redirectToHome, 3000);
       } catch (_err) {
         showFormAlert('error', 'Ошибка сети при отправке обращения. Попробуйте ещё раз.');
       } finally {
